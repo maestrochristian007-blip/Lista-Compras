@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Lista de compras</title>
-<meta name="description" content="Lista de compras para o celular: anote os itens, marque o que já comprou e instale como app na tela inicial.">
+<meta name="description" content="Lista de compras: várias listas, quantidade e preço com o total da compra, e compartilhamento pelo WhatsApp. Funciona no celular, no tablet e no computador.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lista de compras">
-<meta property="og:description" content="Anote os itens, marque o que já comprou e instale como app na tela inicial.">
+<meta property="og:description" content="Várias listas, quantidade e preço com o total da compra. Compartilhe pelo WhatsApp.">
 <meta property="og:url" content="https://maestrochristian007-blip.github.io/Lista-Compras/">
 <meta property="og:image" content="https://maestrochristian007-blip.github.io/Lista-Compras/thumb.png">
 <meta property="og:image:width" content="1200">
@@ -17,249 +17,618 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#C6F279">
+<meta name="theme-color" content="#14321C">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Compras">
 <style>
-  :root { --bg:#C6F279; --ink:#12220A; --soft:#3B5026; --acc:#1E6A12; --paper:#FFFFFF; --track:#ADC758; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  .wrap { max-width:460px; margin:0 auto; padding:20px 16px 32px; }
-  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .label { font-size:15px; font-weight:600; color:var(--soft); display:flex; align-items:center; gap:8px; }
-  .logo { width:32px; height:32px; display:block; }
-  .cover { display:block; width:100%; height:auto; aspect-ratio:1200/630; border-radius:18px; margin:12px 0 16px; background:var(--track); }
-  .hero { font-size:30px; font-weight:800; margin:6px 0 10px; line-height:1.15; }
-  .bar { display:flex; gap:4px; margin-bottom:14px; }
-  .bar span { flex:1; height:6px; border-radius:3px; background:var(--track); }
-  .bar span.on { background:var(--ink); }
-  .form { display:flex; gap:8px; margin-bottom:14px; }
-  .form input { flex:1; min-width:0; height:44px; border:2px solid var(--ink); border-radius:22px;
-                padding:0 16px; font-size:16px; background:#F5FCEC; color:var(--ink); outline:none; }
-  .form button, .clear { height:44px; min-width:44px; border:none; border-radius:22px; background:var(--ink);
-                color:var(--bg); font-size:22px; font-weight:700; cursor:pointer; }
-  .receipt { position:relative; background:var(--paper); border-radius:16px 16px 0 0; padding:14px 16px 26px;
-             box-shadow:0 2px 0 rgba(18,34,10,.12); min-height:160px; }
-  .receipt::after { content:""; position:absolute; left:0; right:0; bottom:-10px; height:12px;
-             background:linear-gradient(-45deg, transparent 6px, var(--paper) 0) 0 0/12px 12px,
-                        linear-gradient(45deg, transparent 6px, var(--paper) 0) 0 0/12px 12px; }
-  .empty { text-align:center; color:var(--soft); padding:28px 8px; font-size:15px; line-height:1.5; }
+  :root {
+    --forest:#14321C; --forest-2:#1F4A2A; --lime:#C6F279; --bg:#F1F4EE; --card:#FFFFFF;
+    --ink:#172317; --muted:#5E6B5C; --line:#E3E8DE; --coral:#E8572A; --coral-soft:#FDEBE4;
+    --radius:16px; --shadow:0 1px 2px rgba(20,50,28,.06), 0 4px 14px rgba(20,50,28,.06);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; }
+  body { min-height:100vh; background:var(--bg); color:var(--ink);
+         font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size:16px; }
+  button { font:inherit; color:inherit; }
+  [hidden] { display:none !important; }
+
+  /* ---------- Cabeçalho ---------- */
+  header { background:var(--forest); color:#fff; padding:calc(14px + env(safe-area-inset-top)) 16px 0; }
+  .head-in { max-width:1100px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:10px; min-height:40px; }
+  .brand img { width:34px; height:34px; border-radius:50%; background:var(--lime); }
+  .brand b { font-size:20px; letter-spacing:.2px; flex:1; }
+  .icon-btn { border:none; background:rgba(255,255,255,.12); color:#fff; height:40px; min-width:40px; padding:0 12px;
+              border-radius:20px; display:inline-flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; font-size:15px; font-weight:600; }
+  .icon-btn:hover { background:rgba(255,255,255,.2); }
+  .icon-btn svg { width:20px; height:20px; }
+
+  /* Abas das listas (celular) */
+  .tabs { display:flex; gap:8px; overflow-x:auto; padding:14px 0 14px; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:0 0 auto; border:none; height:38px; padding:0 16px; border-radius:19px; background:rgba(255,255,255,.12);
+         color:#fff; font-weight:600; font-size:15px; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:8px; }
+  .tab .c { font-size:12px; font-weight:700; background:rgba(255,255,255,.18); border-radius:10px; padding:1px 7px; }
+  .tab.on { background:var(--lime); color:var(--forest); }
+  .tab.on .c { background:rgba(20,50,28,.12); }
+  .tab.new { background:transparent; border:2px dashed rgba(255,255,255,.4); }
+
+  /* ---------- Corpo ---------- */
+  .page { max-width:1100px; margin:0 auto; padding:16px 16px 120px; display:grid; gap:16px; }
+  .side { display:none; }
+
+  .summary { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; }
+  .sum-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .list-name { font-size:24px; font-weight:800; margin:0; line-height:1.2; word-break:break-word; }
+  .list-sub { color:var(--muted); font-size:14px; margin-top:4px; }
+  .more { border:none; background:var(--bg); height:40px; width:40px; border-radius:20px; cursor:pointer; flex:0 0 auto;
+          display:flex; align-items:center; justify-content:center; }
+  .more svg { width:22px; height:22px; }
+  .progress { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin:14px 0 14px; }
+  .progress i { display:block; height:100%; width:0; background:var(--forest-2); border-radius:4px; transition:width .25s; }
+  .totals { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .tot { background:var(--bg); border-radius:12px; padding:10px; min-width:0; }
+  .tot small { display:block; font-size:13px; color:var(--muted); }
+  .tot strong { font-size:17px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .tot.hl { background:var(--coral-soft); }
+  .tot.hl strong { color:#B43A12; }
+  .tot-note { font-size:13px; color:var(--muted); margin:10px 0 0; }
+
+  /* Formulário de adicionar */
+  .add { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px; display:grid;
+         grid-template-columns:1fr; gap:8px; }
+  .btn-add { justify-content:center; }
+  .add .name-in { grid-column:1 / -1; }
+  .field { height:48px; border:2px solid var(--line); border-radius:12px; padding:0 14px; font-size:16px; background:#fff;
+           color:var(--ink); outline:none; width:100%; min-width:0; }
+  .field:focus { border-color:var(--forest-2); }
+  .row2 { display:flex; gap:8px; min-width:0; }
+  .qty { display:flex; align-items:center; border:2px solid var(--line); border-radius:12px; height:48px; flex:0 0 auto; }
+  .qty button { border:none; background:none; width:40px; height:44px; font-size:22px; font-weight:700; cursor:pointer; color:var(--forest); }
+  .qty input { width:44px; border:none; text-align:center; font-size:16px; font-weight:700; outline:none; background:none; color:var(--ink); padding:0; }
+  .price-wrap { position:relative; flex:1; min-width:0; }
+  .price-wrap span { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:15px; pointer-events:none; }
+  .price-wrap .field { padding-left:40px; }
+  .btn-add { border:none; background:var(--coral); color:#fff; height:48px; padding:0 20px; border-radius:12px; font-weight:700;
+             font-size:16px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+  .btn-add:hover { filter:brightness(1.05); }
+  .btn-add svg { width:20px; height:20px; }
+
+  /* Itens */
+  .items { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
+  .group { font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.6px;
+           padding:14px 16px 6px; display:flex; justify-content:space-between; align-items:center; }
+  .link { border:none; background:none; color:var(--coral); font-weight:700; font-size:13px; cursor:pointer; padding:6px 0;
+          text-transform:none; letter-spacing:0; }
   ul { list-style:none; margin:0; padding:0; }
-  li { display:flex; align-items:center; gap:12px; min-height:40px; padding:6px 0; border-bottom:1px dashed #D5E6B5; }
-  li:last-child { border-bottom:none; }
-  .box { flex:0 0 22px; width:22px; height:22px; border:2px solid var(--ink); border-radius:4px;
-         display:flex; align-items:center; justify-content:center; cursor:pointer; background:var(--paper);
-         color:var(--paper); font-size:15px; font-weight:800; }
-  li.done .box { background:var(--ink); color:var(--bg); }
-  li.done .name { text-decoration:line-through; color:var(--soft); }
-  .name { flex:1; min-width:0; font-size:16px; word-break:break-word; cursor:pointer; }
-  .rm { border:none; background:none; color:var(--soft); font-size:20px; cursor:pointer; padding:4px 6px; }
-  .foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:14px; color:var(--soft); }
-  .clear { height:32px; min-width:0; padding:0 14px; font-size:14px; font-weight:600; background:none;
-           color:var(--ink); border:2px solid var(--ink); }
-  .clear[hidden] { display:none; }
+  li { display:flex; align-items:center; gap:12px; padding:10px 16px; min-height:60px; border-top:1px solid var(--line); }
+  .check { flex:0 0 28px; width:28px; height:28px; border-radius:50%; border:2px solid #B7C2B1; background:#fff; cursor:pointer;
+           display:flex; align-items:center; justify-content:center; padding:0; }
+  .check svg { width:16px; height:16px; opacity:0; }
+  li.done .check { background:var(--forest-2); border-color:var(--forest-2); }
+  li.done .check svg { opacity:1; }
+  .info { flex:1; min-width:0; cursor:pointer; padding:4px 0; }
+  .info .n { font-size:16px; font-weight:600; word-break:break-word; }
+  .info .d { font-size:13px; color:var(--muted); margin-top:2px; }
+  li.done .info .n { text-decoration:line-through; color:var(--muted); font-weight:500; }
+  .sub { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  li.done .sub { color:var(--muted); font-weight:500; }
+  .sub.none { color:#A3AD9F; font-weight:500; font-size:14px; }
+  .empty { text-align:center; padding:36px 20px 40px; color:var(--muted); line-height:1.5; }
+  .empty .big { font-size:42px; }
+  .empty b { color:var(--ink); display:block; font-size:18px; margin:6px 0 2px; }
+
+  .legal { text-align:center; font-size:13px; margin:8px 0 0; }
+  .legal a { color:var(--muted); }
 
   /* Guia de instalação */
-  .guide { background:var(--paper); border:2px solid var(--ink); border-radius:18px; padding:16px; margin:4px 0 18px; }
-  .guide[hidden] { display:none; }
-  .g-title { font-size:19px; font-weight:800; margin:0 0 4px; }
-  .g-sub { font-size:14px; color:var(--soft); margin:0 0 14px; line-height:1.4; }
-  .step { display:flex; gap:12px; align-items:center; padding:10px 0; border-top:1px dashed #D5E6B5; }
-  .num { flex:0 0 30px; height:30px; border-radius:50%; background:var(--ink); color:var(--bg); font-weight:800;
-         display:flex; align-items:center; justify-content:center; font-size:15px; }
-  .s-txt { flex:1; font-size:15px; line-height:1.35; }
-  .s-txt b { color:var(--acc); }
-  .pic { flex:0 0 112px; height:84px; border-radius:12px; background:#EEF6E2; position:relative; overflow:hidden;
-         border:1px solid #D5E6B5; }
-  /* 1: barra do Chrome */
-  .p1 .addr { position:absolute; left:8px; right:34px; top:12px; height:20px; border-radius:10px; background:#fff;
-              border:1px solid #C9D9B0; font-size:9px; color:#6B7A5C; padding:4px 7px; white-space:nowrap; overflow:hidden; }
-  .p1 .dots { position:absolute; right:6px; top:7px; width:26px; height:30px; border-radius:13px; background:var(--bg);
-              border:2px solid var(--acc); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
-              animation:pulse 1.4s ease-in-out infinite; }
-  .p1 .dots i { width:4px; height:4px; border-radius:50%; background:var(--ink); display:block; }
-  .p1 .page { position:absolute; left:8px; right:8px; top:42px; bottom:8px; border-radius:6px; background:#fff; opacity:.8; }
-  .hand { position:absolute; font-size:22px; animation:tap 1.4s ease-in-out infinite; }
-  .p1 .hand { right:2px; top:36px; }
-  /* 2: menu */
-  .p2 .menu { position:absolute; right:8px; top:6px; width:96px; background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.15);
-              padding:4px 0; font-size:8.5px; }
-  .p2 .menu div { padding:4px 7px; color:#55634A; white-space:nowrap; }
-  .p2 .menu .hl { background:var(--bg); color:var(--ink); font-weight:800; border-left:3px solid var(--acc); }
-  .p2 .hand { right:6px; bottom:-2px; }
-  /* 3: tela inicial */
-  .p3 { background:linear-gradient(160deg,#2C4A1B,#12220A); }
-  .p3 .grid { position:absolute; inset:8px 10px; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
-  .p3 .ic { border-radius:50%; background:rgba(255,255,255,.22); aspect-ratio:1; }
-  .p3 .me { background:none; display:flex; align-items:center; justify-content:center;
-            box-shadow:0 0 0 2px #fff; animation:pulse 1.4s ease-in-out infinite; }
-  .p3 .me img { width:100%; height:100%; display:block; }
-  .p3 .hand { right:10px; bottom:-4px; }
-  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.1); } }
-  @keyframes tap { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
-  @media (prefers-reduced-motion: reduce) { .p1 .dots, .p3 .me, .hand { animation:none; } }
-  .g-foot { display:flex; gap:8px; margin-top:12px; }
-  .ok { flex:1; height:42px; border:none; border-radius:21px; background:var(--ink); color:var(--bg); font-size:15px; font-weight:700; cursor:pointer; }
-  .note { font-size:12.5px; color:var(--soft); margin:10px 0 0; line-height:1.4; }
-  .help { border:none; background:none; color:var(--ink); font-size:13px; font-weight:600; text-decoration:underline; cursor:pointer; padding:4px; }
-  .help[hidden] { display:none; }
-  .legal { margin:30px 0 0; text-align:center; font-size:13px; }
-  .legal a { color:var(--soft); }
+  .guide { background:var(--forest); color:#fff; border-radius:var(--radius); padding:16px; }
+  .guide h2 { font-size:18px; margin:0 0 6px; }
+  .guide p { margin:0 0 6px; font-size:15px; line-height:1.45; opacity:.92; }
+  .guide b { color:var(--lime); }
+  .guide .ok { margin-top:8px; border:none; background:var(--lime); color:var(--forest); height:42px; padding:0 20px; border-radius:21px;
+               font-weight:700; cursor:pointer; }
+
+  /* Botão compartilhar fixo (celular) */
+  .fab { position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); border:none; background:#1FA855; color:#fff;
+         height:54px; padding:0 20px; border-radius:27px; font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px;
+         box-shadow:0 6px 18px rgba(0,0,0,.2); cursor:pointer; z-index:5; }
+  .fab svg { width:22px; height:22px; }
+
+  /* ---------- Janelas (diálogos) ---------- */
+  dialog { border:none; border-radius:20px; padding:0; width:min(440px, calc(100vw - 24px)); color:var(--ink);
+           box-shadow:0 20px 50px rgba(0,0,0,.25); }
+  dialog::backdrop { background:rgba(10,25,14,.5); }
+  .dlg { padding:20px; display:grid; gap:12px; }
+  .dlg h3 { margin:0; font-size:20px; }
+  .dlg label { font-size:14px; font-weight:600; color:var(--muted); display:grid; gap:6px; }
+  .dlg .row2 .qty { height:48px; }
+  .actions { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:4px; }
+  .btn { height:46px; padding:0 18px; border-radius:23px; border:2px solid var(--line); background:#fff; font-weight:700; cursor:pointer; font-size:15px; }
+  .btn.primary { background:var(--forest); border-color:var(--forest); color:#fff; }
+  .btn.danger { color:#C0331A; border-color:#F2C9BD; margin-right:auto; }
+  .menu-list { display:grid; gap:4px; }
+  .menu-list button { text-align:left; border:none; background:none; padding:12px 10px; border-radius:12px; font-size:16px; cursor:pointer;
+                      display:flex; gap:12px; align-items:center; }
+  .menu-list button:hover { background:var(--bg); }
+  .menu-list .danger { color:#C0331A; }
+  .menu-list svg { width:22px; height:22px; flex:0 0 22px; }
+  .hint { font-size:13px; color:var(--muted); margin:0; }
+  .preview { background:var(--bg); border-radius:12px; padding:12px; font-size:14px; white-space:pre-wrap; max-height:220px; overflow:auto;
+             font-family:inherit; margin:0; }
+  .toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:12px 18px;
+           border-radius:12px; font-size:15px; z-index:20; box-shadow:0 6px 18px rgba(0,0,0,.25); max-width:calc(100vw - 32px); text-align:center; }
+
+  /* ---------- Tablet e computador ---------- */
+  @media (min-width: 760px) {
+    .tabs { display:none; }
+    header { padding-bottom:14px; }
+    .page { grid-template-columns:260px 1fr; align-items:start; padding-top:24px; padding-bottom:48px; gap:20px; }
+    .side { display:block; position:sticky; top:16px; background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:10px; }
+    .side h2 { font-size:13px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin:6px 8px 8px; }
+    .side button.l { width:100%; text-align:left; border:none; background:none; padding:12px; border-radius:12px; cursor:pointer;
+                     font-size:16px; font-weight:600; display:flex; justify-content:space-between; gap:8px; }
+    .side button.l:hover { background:var(--bg); }
+    .side button.l.on { background:var(--forest); color:#fff; }
+    .side button.l .c { font-size:13px; opacity:.75; font-weight:700; }
+    .side .new-l { width:100%; margin-top:6px; border:2px dashed var(--line); background:none; border-radius:12px; padding:12px; cursor:pointer;
+                   font-weight:700; color:var(--forest-2); font-size:15px; }
+    .main { display:grid; gap:16px; min-width:0; }
+    .add { grid-template-columns:1fr auto; align-items:center; }
+    .add .name-in { grid-column:1 / -1; }
+    .tot strong { font-size:20px; }
+    .tot { padding:10px 12px; }
+    .fab { position:static; box-shadow:none; height:44px; border-radius:22px; }
+    .sum-top .fab { display:flex; }
+    .totals { grid-template-columns:repeat(3, 1fr); }
+  }
+  @media (min-width: 760px) { #fabMobile { display:none; } }
+  @media (min-width: 1100px) {
+    .page { grid-template-columns:280px 1fr; }
+    .add { grid-template-columns:1fr 320px auto; }
+    .add .name-in { grid-column:auto; }
+  }
+  @media (max-width: 759px) { .main { display:grid; gap:16px; min-width:0; } .sum-top .fab { display:none; } }
+  @media (max-width: 380px) { .btn-add .t { display:none; } .btn-add { padding:0 14px; } }
+  @media (prefers-reduced-motion: reduce) { .progress i { transition:none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><span class="label"><img class="logo" src="icon-192.png" alt="" width="32" height="32">Compras</span><button class="help" id="help" type="button" hidden>Como instalar</button></div>
-  <img class="cover" src="thumb.png" width="1200" height="630" alt="Sacola de compras cheia, com pão, verduras, leite, remédio e utensílios de cozinha, em frente a uma farmácia, uma padaria, um mercado e um shopping">
-
-  <section class="guide" id="guide" hidden>
-    <h2 class="g-title">📲 Transforme em app</h2>
-    <p class="g-sub">Coloque esta lista na tela do seu celular. Depois é só tocar no ícone para abrir.</p>
-
-    <div class="step">
-      <div class="num">1</div>
-      <div class="s-txt">No <b>seu navegador</b>, toque nos <b>três pontinhos</b> lá em cima, à direita.</div>
-      <div class="pic p1" aria-hidden="true">
-        <div class="addr">maestrochristian007-blip.github.io/Lista-Compras</div>
-        <div class="dots"><i></i><i></i><i></i></div>
-        <div class="page"></div>
-        <span class="hand">👆</span>
-      </div>
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <img src="icon-192.png" alt="" width="34" height="34">
+      <b>Compras</b>
+      <button class="icon-btn" id="helpBtn" type="button" hidden>Como instalar</button>
     </div>
+    <nav class="tabs" id="tabs" aria-label="Suas listas"></nav>
+  </div>
+</header>
 
-    <div class="step">
-      <div class="num">2</div>
-      <div class="s-txt">Escolha <b>“Adicionar à tela inicial”</b> ou <b>“Instalar app”</b>.</div>
-      <div class="pic p2" aria-hidden="true">
-        <div class="menu">
-          <div>Nova guia</div>
-          <div>Favoritos</div>
-          <div class="hl">Adicionar à tela inicial</div>
-          <div>Configurações</div>
+<div class="page">
+  <aside class="side" aria-label="Suas listas">
+    <h2>Suas listas</h2>
+    <div id="sideLists"></div>
+    <button class="new-l" type="button" data-act="newList">+ Nova lista</button>
+  </aside>
+
+  <main class="main">
+    <section class="guide" id="guide" hidden>
+      <h2>📲 Coloque na tela do celular</h2>
+      <p>No Android: toque nos <b>três pontinhos</b> do navegador e escolha <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.</p>
+      <p>No iPhone: no Safari, toque em <b>Compartilhar</b> e depois em <b>“Adicionar à Tela de Início”</b>.</p>
+      <p>No computador: clique no ícone de <b>instalar</b> na barra de endereço.</p>
+      <button class="ok" id="guideOk" type="button">Entendi</button>
+    </section>
+
+    <section class="summary" aria-live="polite">
+      <div class="sum-top">
+        <div style="min-width:0;flex:1">
+          <h1 class="list-name" id="listName">Mercado</h1>
+          <div class="list-sub" id="listSub"></div>
         </div>
-        <span class="hand">👆</span>
+        <button class="fab" type="button" data-act="share">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+          Compartilhar
+        </button>
+        <button class="more" type="button" data-act="listMenu" aria-label="Opções da lista">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
       </div>
-    </div>
+      <div class="progress"><i id="prog"></i></div>
+      <div class="totals">
+        <div class="tot hl"><small>Total da lista</small><strong id="totAll">R$ 0,00</strong></div>
+        <div class="tot"><small>Já no carrinho</small><strong id="totDone">R$ 0,00</strong></div>
+        <div class="tot" id="totLeftBox"><small>Falta comprar</small><strong id="totLeft">R$ 0,00</strong></div>
+      </div>
+      <p class="tot-note" id="totNote" hidden></p>
+    </section>
 
-    <div class="step">
-      <div class="num">3</div>
-      <div class="s-txt">Toque em <b>Adicionar</b>. Pronto! O ícone aparece na <b>tela do celular</b>.</div>
-      <div class="pic p3" aria-hidden="true">
-        <div class="grid">
-          <div class="ic"></div><div class="ic"></div><div class="ic"></div><div class="ic"></div>
-          <div class="ic"></div><div class="ic me"><img src="icon-192.png" alt=""></div><div class="ic"></div><div class="ic"></div>
+    <form class="add" id="addForm" autocomplete="off">
+      <input class="field name-in" id="addName" type="text" maxlength="120" placeholder="O que vai comprar?" aria-label="Nome do item" enterkeyhint="done">
+      <div class="row2">
+        <div class="qty" aria-label="Quantidade">
+          <button type="button" data-step="-1" aria-label="Diminuir quantidade">−</button>
+          <input id="addQty" type="text" inputmode="decimal" value="1" aria-label="Quantidade">
+          <button type="button" data-step="1" aria-label="Aumentar quantidade">+</button>
         </div>
-        <span class="hand">👆</span>
+        <div class="price-wrap">
+          <span>R$</span>
+          <input class="field" id="addPrice" type="text" inputmode="decimal" placeholder="Preço" aria-label="Preço de cada um">
+        </div>
       </div>
-    </div>
+      <button class="btn-add" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="t">Adicionar</span>
+      </button>
+    </form>
 
-    <p class="note">No iPhone: abra no Safari, toque em <b>Compartilhar</b> (quadrado com seta) e depois em <b>“Adicionar à Tela de Início”</b>.</p>
-    <div class="g-foot"><button class="ok" id="ok" type="button">Entendi</button></div>
-  </section>
-  <div class="hero" id="hero">Sua lista está vazia</div>
-  <div class="bar" id="bar"></div>
-  <form class="form" id="form">
-    <input id="txt" type="text" maxlength="200" placeholder="Escreva um item" autocomplete="off">
-    <button type="submit" aria-label="Adicionar">+</button>
+    <section class="items" id="items"></section>
+
+    <p class="legal"><a href="privacidade.html">Política de privacidade</a></p>
+  </main>
+</div>
+
+<button class="fab" id="fabMobile" type="button" data-act="share" aria-label="Compartilhar lista">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+  Compartilhar
+</button>
+
+<!-- Editar item -->
+<dialog id="dlgItem">
+  <form class="dlg" method="dialog" id="itemForm">
+    <h3>Editar item</h3>
+    <label>Nome<input class="field" id="edName" type="text" maxlength="120"></label>
+    <div class="row2">
+      <label>Quantidade
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="Diminuir quantidade">−</button>
+          <input id="edQty" type="text" inputmode="decimal" aria-label="Quantidade">
+          <button type="button" data-step="1" aria-label="Aumentar quantidade">+</button>
+        </div>
+      </label>
+      <label style="flex:1;min-width:0">Preço de cada um
+        <div class="price-wrap"><span>R$</span><input class="field" id="edPrice" type="text" inputmode="decimal" placeholder="0,00"></div>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="btn danger" type="button" id="edDelete">Apagar</button>
+      <button class="btn" type="button" value="cancel" data-close>Cancelar</button>
+      <button class="btn primary" type="submit" value="save">Salvar</button>
+    </div>
   </form>
-  <div class="receipt">
-    <ul id="list"></ul>
-    <div class="empty" id="empty">Comece sua lista.<br>Escreva um item acima e toque em&nbsp;+.</div>
-    <div class="foot">
-      <span id="total"></span>
-      <button class="clear" id="clear" type="button">Limpar</button>
+</dialog>
+
+<!-- Nome da lista (nova ou renomear) -->
+<dialog id="dlgList">
+  <form class="dlg" method="dialog" id="listForm">
+    <h3 id="listTitle">Nova lista</h3>
+    <label>Nome da lista<input class="field" id="lsName" type="text" maxlength="40" placeholder="Ex.: Farmácia, Padaria, Feira"></label>
+    <div class="actions">
+      <button class="btn" type="button" data-close>Cancelar</button>
+      <button class="btn primary" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Menu da lista -->
+<dialog id="dlgMenu">
+  <div class="dlg">
+    <h3 id="menuTitle">Opções</h3>
+    <div class="menu-list">
+      <button type="button" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar pelo WhatsApp</button>
+      <button type="button" data-act="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar a lista</button>
+      <button type="button" data-act="rename"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Mudar o nome</button>
+      <button type="button" data-act="uncheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Desmarcar tudo (usar de novo)</button>
+      <button type="button" data-act="clearDone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tirar os itens comprados</button>
+      <button type="button" data-act="newList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Criar outra lista</button>
+      <button type="button" class="danger" data-act="deleteList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Apagar esta lista</button>
+    </div>
+    <div class="actions"><button class="btn" type="button" data-close>Fechar</button></div>
+  </div>
+</dialog>
+
+<!-- Confirmar -->
+<dialog id="dlgConfirm">
+  <form class="dlg" method="dialog">
+    <h3 id="cfTitle">Tem certeza?</h3>
+    <p class="hint" id="cfText"></p>
+    <div class="actions">
+      <button class="btn" value="no">Cancelar</button>
+      <button class="btn primary" value="yes" id="cfYes">Sim</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Compartilhar (quando o aparelho não abre o menu de compartilhar) -->
+<dialog id="dlgShare">
+  <div class="dlg">
+    <h3>Compartilhar a lista</h3>
+    <pre class="preview" id="shPreview"></pre>
+    <div class="actions">
+      <button class="btn" type="button" data-act="copy">Copiar</button>
+      <a class="btn primary" id="shWa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Abrir no WhatsApp</a>
+      <button class="btn" type="button" data-close>Fechar</button>
     </div>
   </div>
-  <p class="legal"><a href="privacidade.html">Política de privacidade</a></p>
-</div>
-<script>
-  const KEY = "lista-compras-v1";
-  let items = [];
-  try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { items = []; }
-  if (!Array.isArray(items)) items = [];
+</dialog>
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  "use strict";
+  const KEY = "compras-v2";
+  const OLD_KEY = "lista-compras-v1";
+  const $ = id => document.getElementById(id);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmt = v => brl.format(v || 0).replace(/ /g, " ");
+
+  // ---------- Dados ----------
+  let state = null;
+  function load() {
+    try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; }
+    if (!state || !Array.isArray(state.lists) || !state.lists.length) {
+      // Traz a lista da versão antiga, se existir
+      let old = [];
+      try { old = JSON.parse(localStorage.getItem(OLD_KEY)) || []; } catch (e) { old = []; }
+      if (!Array.isArray(old)) old = [];
+      const first = { id: uid(), name: "Mercado", items: old.filter(o => o && o.text).map(o => ({
+        id: uid(), text: String(o.text).slice(0, 120), qty: 1, price: null, done: !!o.done })) };
+      state = { v: 2, current: first.id, lists: [first] };
+      save();
+    }
+    if (!state.lists.some(l => l.id === state.current)) state.current = state.lists[0].id;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  const cur = () => state.lists.find(l => l.id === state.current);
+
+  // ---------- Números ----------
+  function parseNum(s) {
+    if (s == null) return null;
+    s = String(s).trim().replace(/[R$\s]/g, "");
+    if (!s) return null;
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    const n = parseFloat(s);
+    return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+  }
+  const numStr = n => (Math.round(n * 1000) / 1000).toString().replace(".", ",");
+  const priceStr = n => n == null ? "" : n.toFixed(2).replace(".", ",");
+  function qtyOf(s) { const n = parseNum(s); return n && n > 0 ? n : 1; }
+  const sub = it => it.price != null ? it.price * it.qty : null;
+
+  // ---------- Desenho da tela ----------
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+  const left = l => l.items.filter(i => !i.done).length;
+
+  function renderLists() {
+    const tabs = state.lists.map(l =>
+      `<button type="button" class="tab${l.id === state.current ? " on" : ""}" data-list="${l.id}">${esc(l.name)}<span class="c">${left(l)}</span></button>`
+    ).join("") + `<button type="button" class="tab new" data-act="newList">+ Nova lista</button>`;
+    $("tabs").innerHTML = tabs;
+    $("sideLists").innerHTML = state.lists.map(l =>
+      `<button type="button" class="l${l.id === state.current ? " on" : ""}" data-list="${l.id}"><span>${esc(l.name)}</span><span class="c">${left(l)}</span></button>`
+    ).join("");
+    const on = $("tabs").querySelector(".on");
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  function itemRow(it) {
+    const s = sub(it);
+    const det = [];
+    if (it.qty !== 1 || it.price != null) det.push(numStr(it.qty) + (it.price != null ? " × " + fmt(it.price) : " unidades"));
+    return `<li class="${it.done ? "done" : ""}" data-id="${it.id}">
+      <button type="button" class="check" data-act="toggle" role="checkbox" aria-checked="${it.done}" aria-label="Marcar ${esc(it.text)} como comprado">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+      <div class="info" data-act="edit" role="button" tabindex="0" aria-label="Editar ${esc(it.text)}">
+        <div class="n">${it.qty !== 1 ? "<span style='color:var(--coral)'>" + numStr(it.qty) + "×</span> " : ""}${esc(it.text)}</div>
+        ${det.length ? `<div class="d">${det.join("")}</div>` : `<div class="d">Toque para pôr quantidade e preço</div>`}
+      </div>
+      <div class="sub${s == null ? " none" : ""}">${s == null ? "—" : fmt(s)}</div>
+    </li>`;
+  }
 
   function render() {
-    const list = document.getElementById("list");
-    list.innerHTML = "";
-    const left = items.filter(i => !i.done).length;
-    const done = items.length - left;
-    items.forEach((it, idx) => {
-      const li = document.createElement("li");
-      if (it.done) li.classList.add("done");
-      const box = document.createElement("span");
-      box.className = "box";
-      box.setAttribute("role", "checkbox");
-      box.setAttribute("aria-checked", it.done ? "true" : "false");
-      box.textContent = it.done ? "✓" : "";
-      box.onclick = () => { items[idx].done = !items[idx].done; save(); render(); };
-      const name = document.createElement("span");
-      name.className = "name";
-      name.textContent = it.text;
-      name.onclick = box.onclick;
-      const rm = document.createElement("button");
-      rm.className = "rm";
-      rm.setAttribute("aria-label", "Remover item");
-      rm.textContent = "×";
-      rm.onclick = () => { items.splice(idx, 1); save(); render(); };
-      li.append(box, name, rm);
-      list.appendChild(li);
-    });
+    const l = cur();
+    renderLists();
+    $("listName").textContent = l.name;
+    const total = l.items.length, done = total - left(l);
+    $("listSub").textContent = total === 0 ? "Lista vazia" :
+      (left(l) === 0 ? "Tudo comprado! 🎉" : `${left(l)} para comprar · ${done} de ${total} no carrinho`);
+    $("prog").style.width = total ? (done / total * 100) + "%" : "0";
 
-    document.getElementById("empty").style.display = items.length ? "none" : "block";
-    document.getElementById("hero").textContent =
-      items.length === 0 ? "Sua lista está vazia" : (left === 0 ? "Tudo comprado!" : left + (left === 1 ? " para comprar" : " para comprar"));
-    document.getElementById("total").textContent = items.length ? done + " de " + items.length + " comprados" : "";
-    document.getElementById("clear").hidden = done === 0;
+    let all = 0, inCart = 0, noPrice = 0;
+    l.items.forEach(it => { const s = sub(it); if (s == null) { noPrice++; return; } all += s; if (it.done) inCart += s; });
+    $("totAll").textContent = fmt(all);
+    $("totDone").textContent = fmt(inCart);
+    $("totLeft").textContent = fmt(all - inCart);
+    $("totNote").hidden = !(noPrice && total);
+    $("totNote").textContent = noPrice === 1 ? "1 item ainda está sem preço e não entra no total." : `${noPrice} itens ainda estão sem preço e não entram no total.`;
 
-    const bar = document.getElementById("bar");
-    bar.innerHTML = "";
-    items.forEach(it => {
-      const s = document.createElement("span");
-      if (it.done) s.className = "on";
-      bar.appendChild(s);
+    const pend = l.items.filter(i => !i.done), got = l.items.filter(i => i.done);
+    let h = "";
+    if (!total) {
+      h = `<div class="empty"><div class="big">🛒</div><b>Sua lista está vazia</b>Escreva o primeiro item acima e toque em Adicionar.</div>`;
+    } else {
+      if (pend.length) h += `<div class="group"><span>Para comprar (${pend.length})</span></div><ul>${pend.map(itemRow).join("")}</ul>`;
+      else h += `<div class="empty" style="padding-bottom:20px"><div class="big">🎉</div><b>Tudo comprado!</b></div>`;
+      if (got.length) h += `<div class="group"><span>No carrinho (${got.length})</span><button type="button" class="link" data-act="clearDone">Tirar da lista</button></div><ul>${got.map(itemRow).join("")}</ul>`;
+    }
+    $("items").innerHTML = h;
+  }
+
+  // ---------- Avisos ----------
+  let toastT;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+  function confirmBox(title, text, yes) {
+    return new Promise(res => {
+      const d = $("dlgConfirm");
+      $("cfTitle").textContent = title; $("cfText").textContent = text; $("cfYes").textContent = yes || "Sim";
+      d.returnValue = "";
+      d.addEventListener("close", () => res(d.returnValue === "yes"), { once: true });
+      d.showModal();
     });
   }
 
-  document.getElementById("form").addEventListener("submit", e => {
+  // ---------- Adicionar ----------
+  $("addForm").addEventListener("submit", e => {
     e.preventDefault();
-    const input = document.getElementById("txt");
-    const text = input.value.trim();
-    if (!text) { input.focus(); return; }
-    items.push({ text: text, done: false });
-    input.value = "";
-    save(); render(); input.focus();
+    const name = $("addName").value.trim();
+    if (!name) { $("addName").focus(); return; }
+    cur().items.push({ id: uid(), text: name, qty: qtyOf($("addQty").value), price: parseNum($("addPrice").value), done: false });
+    $("addName").value = ""; $("addQty").value = "1"; $("addPrice").value = "";
+    save(); render(); $("addName").focus();
   });
 
-  document.getElementById("clear").onclick = () => {
-    items = items.filter(i => !i.done); save(); render();
-  };
+  // Botões − e + da quantidade
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-step]");
+    if (!b) return;
+    const input = b.parentElement.querySelector("input");
+    const n = Math.max(1, Math.round(qtyOf(input.value)) + Number(b.dataset.step));
+    input.value = numStr(n);
+  });
 
-  // Guia de instalação: aparece na primeira visita, some com "Entendi"
-  const GKEY = "lista-compras-guia-visto";
-  const guide = document.getElementById("guide");
-  const help = document.getElementById("help");
-  let standalone = false;
-  try { standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (e) {}
-  let seen = false;
-  try { seen = localStorage.getItem(GKEY) === "1"; } catch (e) {}
-  function showGuide(on) { guide.hidden = !on; help.hidden = on || standalone; }
-  showGuide(!standalone && !seen);
-  document.getElementById("ok").onclick = () => {
-    try { localStorage.setItem(GKEY, "1"); } catch (e) {}
-    showGuide(false);
-  };
-  help.onclick = () => { showGuide(true); guide.scrollIntoView({ behavior: "smooth" }); };
-
-  render();
-
-  // Funciona sem internet depois da primeira visita
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+  // ---------- Editar item ----------
+  let editing = null;
+  function openEdit(id) {
+    const it = cur().items.find(i => i.id === id); if (!it) return;
+    editing = id;
+    $("edName").value = it.text; $("edQty").value = numStr(it.qty); $("edPrice").value = priceStr(it.price);
+    $("dlgItem").showModal();
   }
+  $("itemForm").addEventListener("submit", e => {
+    const it = cur().items.find(i => i.id === editing);
+    if (it && e.submitter && e.submitter.value === "save") {
+      const n = $("edName").value.trim();
+      if (n) it.text = n;
+      it.qty = qtyOf($("edQty").value);
+      it.price = parseNum($("edPrice").value);
+      save(); render();
+    }
+  });
+  $("edDelete").onclick = () => {
+    const l = cur(); l.items = l.items.filter(i => i.id !== editing);
+    $("dlgItem").close(); save(); render(); toast("Item apagado");
+  };
+
+  // ---------- Listas ----------
+  let listMode = "new";
+  function openListDlg(mode) {
+    listMode = mode;
+    $("listTitle").textContent = mode === "new" ? "Nova lista" : "Mudar o nome";
+    $("lsName").value = mode === "new" ? "" : cur().name;
+    $("dlgList").showModal(); $("lsName").focus();
+  }
+  $("listForm").addEventListener("submit", () => {
+    const n = $("lsName").value.trim(); if (!n) return;
+    if (listMode === "new") { const l = { id: uid(), name: n, items: [] }; state.lists.push(l); state.current = l.id; }
+    else cur().name = n;
+    save(); render();
+  });
+
+  // ---------- Compartilhar ----------
+  function shareText() {
+    const l = cur();
+    const lines = [`🛒 *${l.name}*`, ""];
+    const line = it => {
+      const s = sub(it);
+      return `${it.done ? "✅" : "⬜"} ${it.qty !== 1 ? numStr(it.qty) + "× " : ""}${it.text}${s != null ? " — " + fmt(s) : ""}`;
+    };
+    l.items.filter(i => !i.done).forEach(i => lines.push(line(i)));
+    l.items.filter(i => i.done).forEach(i => lines.push(line(i)));
+    let all = 0; l.items.forEach(it => { const s = sub(it); if (s != null) all += s; });
+    if (all > 0) lines.push("", `💰 *Total: ${fmt(all)}*`);
+    lines.push("", "Feito com o app Compras");
+    return lines.join("\n");
+  }
+  async function share() {
+    if (!cur().items.length) { toast("A lista está vazia. Adicione um item primeiro."); return; }
+    const text = shareText();
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    $("shPreview").textContent = text;
+    $("shWa").href = "https://wa.me/?text=" + encodeURIComponent(text);
+    $("dlgShare").showModal();
+  }
+  async function copy() {
+    const text = shareText();
+    try { await navigator.clipboard.writeText(text); toast("Lista copiada. É só colar no WhatsApp."); }
+    catch (e) {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast("Lista copiada."); } catch (e2) { toast("Não deu para copiar."); }
+      ta.remove();
+    }
+  }
+
+  // ---------- Cliques ----------
+  document.addEventListener("click", async e => {
+    const listBtn = e.target.closest("[data-list]");
+    if (listBtn) { state.current = listBtn.dataset.list; save(); render(); window.scrollTo({ top: 0 }); return; }
+    if (e.target.closest("[data-close]")) { e.target.closest("dialog").close(); return; }
+    const a = e.target.closest("[data-act]"); if (!a) return;
+    const act = a.dataset.act;
+    const inMenu = a.closest("#dlgMenu"); if (inMenu) inMenu.close();
+    const li = a.closest("li");
+    const l = cur();
+    switch (act) {
+      case "toggle": { const it = l.items.find(i => i.id === li.dataset.id); it.done = !it.done; save(); render(); break; }
+      case "edit": openEdit(li.dataset.id); break;
+      case "listMenu": $("menuTitle").textContent = l.name; $("dlgMenu").showModal(); break;
+      case "newList": openListDlg("new"); break;
+      case "rename": openListDlg("rename"); break;
+      case "share": share(); break;
+      case "copy": copy(); break;
+      case "uncheck": l.items.forEach(i => i.done = false); save(); render(); toast("Todos os itens desmarcados"); break;
+      case "clearDone": {
+        const n = l.items.filter(i => i.done).length;
+        if (!n) { toast("Nenhum item marcado como comprado."); break; }
+        if (await confirmBox("Tirar os itens comprados?", `${n} ${n === 1 ? "item sai" : "itens saem"} da lista "${l.name}".`, "Tirar")) {
+          l.items = l.items.filter(i => !i.done); save(); render();
+        }
+        break;
+      }
+      case "deleteList": {
+        if (await confirmBox(`Apagar a lista "${l.name}"?`, `Ela tem ${l.items.length} ${l.items.length === 1 ? "item" : "itens"}. Isso não pode ser desfeito.`, "Apagar")) {
+          state.lists = state.lists.filter(x => x.id !== l.id);
+          if (!state.lists.length) state.lists.push({ id: uid(), name: "Mercado", items: [] });
+          state.current = state.lists[0].id; save(); render(); toast("Lista apagada");
+        }
+        break;
+      }
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".info")) { e.preventDefault(); openEdit(e.target.closest("li").dataset.id); }
+  });
+  // Fechar janela tocando fora dela
+  document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+  // ---------- Guia de instalação ----------
+  const GKEY = "lista-compras-guia-visto";
+  let standalone = false;
+  try { standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || document.referrer.startsWith("android-app://"); } catch (e) {}
+  let seen = false; try { seen = localStorage.getItem(GKEY) === "1"; } catch (e) {}
+  function showGuide(on) { $("guide").hidden = !on; $("helpBtn").hidden = on || standalone; }
+  showGuide(!standalone && !seen);
+  $("guideOk").onclick = () => { try { localStorage.setItem(GKEY, "1"); } catch (e) {} showGuide(false); };
+  $("helpBtn").onclick = () => { showGuide(true); $("guide").scrollIntoView({ behavior: "smooth" }); };
+
+  // Mantém o estado igual entre abas abertas no computador
+  addEventListener("storage", e => { if (e.key === KEY) { load(); render(); } });
+
+  load(); render();
+
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+})();
 </script>
 </body>
 </html>
