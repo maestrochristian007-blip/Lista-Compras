@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Lista de compras</title>
-<meta name="description" content="Lista de compras: várias listas, quantidade e preço com o total da compra, e compartilhamento pelo WhatsApp. Funciona no celular, no tablet e no computador.">
+<title>Listinha – lista de compras</title>
+<meta name="description" content="Listinha, lista de compras: várias listas, quantidade e preço com o total da compra, e compartilhamento pelo WhatsApp. Funciona no celular, no tablet e no computador.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lista de compras">
+<meta property="og:title" content="Listinha – lista de compras">
 <meta property="og:description" content="Várias listas, quantidade e preço com o total da compra. Compartilhe pelo WhatsApp.">
 <meta property="og:url" content="https://maestrochristian007-blip.github.io/Lista-Compras/">
 <meta property="og:image" content="https://maestrochristian007-blip.github.io/Lista-Compras/thumb.png">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#14321C">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Compras">
+<meta name="apple-mobile-web-app-title" content="Listinha">
 <style>
   :root {
     --forest:#14321C; --forest-2:#1F4A2A; --lime:#C6F279; --bg:#F1F4EE; --card:#FFFFFF;
@@ -200,7 +200,7 @@
   <div class="head-in">
     <div class="brand">
       <img src="icon-192.png" alt="" width="34" height="34">
-      <b>Compras</b>
+      <b>Listinha</b>
       <button class="icon-btn" id="helpBtn" type="button" hidden>Como instalar</button>
     </div>
     <nav class="tabs" id="tabs" aria-label="Suas listas"></nav>
@@ -546,7 +546,7 @@
     l.items.filter(i => i.done).forEach(i => lines.push(line(i)));
     let all = 0; l.items.forEach(it => { const s = sub(it); if (s != null) all += s; });
     if (all > 0) lines.push("", `💰 *Total: ${fmt(all)}*`);
-    lines.push("", "Feito com o app Compras");
+    lines.push("", "Feito com o app Listinha");
     return lines.join("\n");
   }
   async function share() {

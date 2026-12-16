@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Lista de compras",
-  "short_name": "Compras",
+  "name": "Listinha – lista de compras",
+  "short_name": "Listinha",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -28,7 +28,7 @@
       "purpose": "maskable"
     }
   ],
-  "description": "Lista de compras com várias listas, quantidade, preço e total. Compartilhe pelo WhatsApp.",
+  "description": "Listinha: lista de compras com várias listas, quantidade, preço e total. Compartilhe pelo WhatsApp.",
   "categories": [
     "shopping",
     "productivity"

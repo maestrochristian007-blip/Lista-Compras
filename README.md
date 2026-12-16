@@ -1,4 +1,4 @@
-# Lista de compras
+# Listinha – lista de compras
 
 App de lista de compras para o celular.
 

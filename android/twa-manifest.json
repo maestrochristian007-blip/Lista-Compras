@@ -1,8 +1,8 @@
 {
   "packageId": "io.github.maestrochristian007blip.listacompras",
   "host": "maestrochristian007-blip.github.io",
-  "name": "Lista de compras",
-  "launcherName": "Compras",
+  "name": "Listinha – lista de compras",
+  "launcherName": "Listinha",
   "display": "standalone",
   "themeColor": "#C6F279",
   "themeColorDark": "#12220A",
@@ -16,7 +16,10 @@
   "iconUrl": "https://maestrochristian007-blip.github.io/Lista-Compras/icon.png",
   "maskableIconUrl": "https://maestrochristian007-blip.github.io/Lista-Compras/icon-maskable.png",
   "splashScreenFadeOutDuration": 300,
-  "signingKey": { "path": "/home/user/lista-compras-chave/upload.keystore", "alias": "upload" },
+  "signingKey": {
+    "path": "/home/user/lista-compras-chave/upload.keystore",
+    "alias": "upload"
+  },
   "appVersionName": "1.0",
   "appVersionCode": 1,
   "shortcuts": [],
@@ -24,7 +27,9 @@
   "webManifestUrl": "https://maestrochristian007-blip.github.io/Lista-Compras/manifest.json",
   "fallbackType": "customtabs",
   "features": {},
-  "alphaDependencies": { "enabled": false },
+  "alphaDependencies": {
+    "enabled": false
+  },
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
