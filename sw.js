@@ -1,6 +1,6 @@
 // Guarda o app no celular: abre da internet quando dá, e da memória quando está sem sinal.
-const CACHE = "lista-compras-v3";
-const FILES = ["./", "index.html", "manifest.json", "privacidade.html", "thumb.png", "icon.png", "icon-192.png", "icon-maskable.png", "apple-touch-icon.png"];
+const CACHE = "lista-compras-v4";
+const FILES = ["./", "index.html", "manifest.json", "privacidade.html", "termos.html", "thumb.png", "icon.png", "icon-192.png", "icon-maskable.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
