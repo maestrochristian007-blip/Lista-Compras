@@ -89,6 +89,11 @@
   .tot.hl strong { color:#B43A12; }
   .tot-note { font-size:13px; color:var(--muted); margin:10px 0 0; }
 
+  /* Versículo do dia */
+  .verse { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px 16px; display:flex; gap:12px; align-items:flex-start; }
+  .verse .vi { font-size:22px; line-height:1; margin-top:2px; }
+  .verse q { display:block; font-style:italic; font-size:15px; line-height:1.45; quotes:"“" "”"; }
+  .verse small { display:block; margin-top:4px; font-size:13px; color:var(--muted); font-weight:600; }
   /* Formulário de adicionar */
   .add { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px; display:grid;
          grid-template-columns:1fr; gap:8px; }
@@ -235,6 +240,11 @@
       <p>No computador: clique no ícone de <b>instalar</b> na barra de endereço.</p>
       <button class="ok" id="guideOk" type="button">Entendi</button>
     </section>
+
+    <aside class="verse" aria-label="Versículo do dia">
+      <span class="vi" aria-hidden="true">📖</span>
+      <div><q id="vText"></q><small id="vRef"></small></div>
+    </aside>
 
     <section class="summary" aria-live="polite">
       <div class="sum-top">
@@ -637,6 +647,30 @@
 
   // Mantém o estado igual entre abas abertas no computador
   addEventListener("storage", e => { if (e.key === KEY) { load(); render(); } });
+
+  // ---------- Versículo do dia (Bíblia, tradução de João Ferreira de Almeida) ----------
+  const VERSES = [
+    ["O Senhor é o meu pastor; nada me faltará.", "Salmos 23:1"],
+    ["Tudo posso naquele que me fortalece.", "Filipenses 4:13"],
+    ["O meu Deus, segundo as suas riquezas, suprirá todas as vossas necessidades em glória, por Cristo Jesus.", "Filipenses 4:19"],
+    ["Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.", "Salmos 37:5"],
+    ["Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", "1 Pedro 5:7"],
+    ["O pão nosso de cada dia nos dá hoje.", "Mateus 6:11"],
+    ["Buscai primeiro o Reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.", "Mateus 6:33"],
+    ["Em tudo dai graças.", "1 Tessalonicenses 5:18"],
+    ["Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.", "Salmos 118:24"],
+    ["Louvai ao Senhor, porque ele é bom, porque a sua benignidade é para sempre.", "Salmos 136:1"],
+    ["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", "Salmos 46:1"],
+    ["Bendito o homem que confia no Senhor, e cuja esperança é o Senhor.", "Jeremias 17:7"],
+    ["Mais bem-aventurada coisa é dar do que receber.", "Atos 20:35"],
+    ["O Senhor te abençoe e te guarde.", "Números 6:24"]
+  ];
+  (function verseOfDay() {
+    const d = new Date();
+    const day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 86400000);
+    const [t, r] = VERSES[(day + d.getFullYear()) % VERSES.length];
+    $("vText").textContent = t; $("vRef").textContent = r;
+  })();
 
   load(); render();
 
