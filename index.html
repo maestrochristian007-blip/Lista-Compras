@@ -21,6 +21,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Listinha">
+<script>
+// Quem abre pelo app instalado usa a lista. Quem abre pelo navegador vê a página de venda.
+(function () {
+  try {
+    var K = "listinha-acesso", ok = localStorage.getItem(K) === "1";
+    var ref = document.referrer || "";
+    if (ref.indexOf("android-app://") === 0 || /[?&]app=1\b/.test(location.search)) { localStorage.setItem(K, "1"); ok = true; }
+    // Quem já usava a Listinha antes continua usando
+    if (!ok && (localStorage.getItem("compras-v2") || localStorage.getItem("lista-compras-v1"))) { localStorage.setItem(K, "1"); ok = true; }
+    if (!ok) location.replace("loja.html");
+  } catch (e) {}
+})();
+</script>
 <style>
   :root {
     --forest:#14321C; --forest-2:#1F4A2A; --lime:#C6F279; --bg:#F1F4EE; --card:#FFFFFF;

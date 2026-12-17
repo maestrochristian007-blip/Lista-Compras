@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listinha – lista de compras</title>
+<meta name="description" content="Listinha: lista de compras com várias listas, quantidade, preço e o total da compra na hora. Compartilhe pelo WhatsApp. Baixe na Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Listinha – lista de compras">
+<meta property="og:description" content="Várias listas, quantidade e preço, com o total da compra na hora. Baixe na Google Play.">
+<meta property="og:image" content="https://maestrochristian007-blip.github.io/Lista-Compras/thumb.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="theme-color" content="#14321C">
+<style>
+  :root { --forest:#14321C; --forest-2:#1F4A2A; --lime:#C6F279; --bg:#F1F4EE; --ink:#172317; --muted:#5E6B5C; --coral:#E8572A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .hero { background:var(--forest); color:#fff; overflow:hidden; }
+  .hero-in { max-width:1040px; margin:0 auto; padding:28px 20px 0; display:grid; gap:28px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; color:var(--lime); }
+  .brand img { width:40px; height:40px; border-radius:50%; }
+  h1 { font-size:38px; line-height:1.1; margin:6px 0 12px; }
+  .lead { font-size:18px; color:#DCE8D2; margin:0 0 22px; max-width:34ch; }
+  .buy { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 24px; border-radius:28px; background:var(--lime);
+         color:var(--forest); font-weight:800; font-size:17px; text-decoration:none; }
+  .btn svg { width:22px; height:22px; }
+  .price { font-size:15px; color:#DCE8D2; }
+  .price b { display:block; font-size:24px; color:#fff; }
+  .phone { justify-self:center; width:270px; border-radius:36px 36px 0 0; background:#0B1A0F; padding:10px 10px 0; box-shadow:0 20px 50px rgba(0,0,0,.4); }
+  .phone img { display:block; width:100%; border-radius:27px 27px 0 0; height:auto; aspect-ratio:540/700; object-fit:cover; object-position:top; }
+  main { max-width:1040px; margin:0 auto; padding:36px 20px 24px; }
+  h2 { font-size:26px; margin:0 0 18px; }
+  .grid { display:grid; gap:14px; }
+  .card { background:#fff; border-radius:16px; padding:18px; box-shadow:0 1px 2px rgba(20,50,28,.06), 0 4px 14px rgba(20,50,28,.06); }
+  .card b { display:block; font-size:17px; margin-bottom:4px; }
+  .card span { color:var(--muted); }
+  .ic { font-size:26px; display:block; margin-bottom:6px; }
+  .cta { text-align:center; background:var(--forest); color:#fff; border-radius:20px; padding:28px 20px; margin:28px 0 0; }
+  .cta p { color:#DCE8D2; margin:0 0 18px; }
+  .foot { text-align:center; font-size:14px; color:var(--muted); padding:20px; }
+  .foot a { color:var(--muted); }
+  .have { display:inline-block; margin-top:14px; color:#DCE8D2; font-size:14px; }
+  @media (min-width:800px) {
+    .hero-in { grid-template-columns:1.2fr 1fr; align-items:end; padding-top:40px; }
+    .hero-in .txt { padding-bottom:56px; }
+    h1 { font-size:50px; }
+    .grid { grid-template-columns:repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-in">
+    <div class="txt">
+      <div class="brand"><img src="icon-192.png" alt="" width="40" height="40">Listinha</div>
+      <h1>Sua lista de compras, organizada</h1>
+      <p class="lead">Anote os itens, coloque os preços e saiba o total da compra antes de chegar no caixa.</p>
+      <div class="buy">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=io.github.maestrochristian007blip.listacompras">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6Z"/></svg>
+          Baixar na Google Play
+        </a>
+        <div class="price"><b>R$ 1,80</b>pagamento único</div>
+      </div>
+    </div>
+    <div class="phone"><img src="tela.jpg" alt="Tela da Listinha mostrando a lista do mercado com o total da compra" width="540" height="960"></div>
+  </div>
+</section>
+
+<main>
+  <h2>Tudo o que você precisa para ir às compras</h2>
+  <div class="grid">
+    <div class="card"><span class="ic">🧮</span><b>Total na hora</b><span>A Listinha soma tudo e mostra quanto já está no carrinho e quanto falta.</span></div>
+    <div class="card"><span class="ic">🗂️</span><b>Várias listas</b><span>Mercado, farmácia, padaria… cada lista com seus itens e seu próprio total.</span></div>
+    <div class="card"><span class="ic">💬</span><b>Mande pelo WhatsApp</b><span>A lista vai prontinha, com as quantidades, os preços e o total.</span></div>
+    <div class="card"><span class="ic">✅</span><b>Marque o que já pegou</b><span>No mercado, um toque marca o item como comprado.</span></div>
+    <div class="card"><span class="ic">📶</span><b>Funciona sem internet</b><span>Depois de aberta, a Listinha funciona mesmo sem sinal.</span></div>
+    <div class="card"><span class="ic">🔒</span><b>Sem cadastro e sem anúncios</b><span>A sua lista fica guardada só no seu aparelho.</span></div>
+  </div>
+
+  <div class="cta">
+    <h2>Baixe a Listinha</h2>
+    <p>R$ 1,80, uma vez só. Sem mensalidade.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=io.github.maestrochristian007blip.listacompras">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6Z"/></svg>
+      Baixar na Google Play
+    </a>
+    <br><a class="have" href="./?app=1">Já tenho o app instalado</a>
+  </div>
+</main>
+<p class="foot"><a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos de uso</a></p>
+</body>
+</html>
