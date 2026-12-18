@@ -1,5 +1,5 @@
 // Guarda o app no celular: abre da internet quando dá, e da memória quando está sem sinal.
-const CACHE = "lista-compras-v7";
+const CACHE = "lista-compras-v8";
 const FILES = ["./", "index.html", "manifest.json", "privacidade.html", "termos.html", "loja.html", "tela.jpg", "thumb.png", "icon.png", "icon-192.png", "icon-maskable.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

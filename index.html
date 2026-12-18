@@ -54,7 +54,7 @@
   .brand img { width:34px; height:34px; border-radius:50%; background:var(--lime); }
   .brand b { font-size:20px; letter-spacing:.2px; flex:1; }
   .icon-btn { border:none; background:rgba(255,255,255,.12); color:#fff; height:40px; min-width:40px; padding:0 12px;
-              border-radius:20px; display:inline-flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; font-size:15px; font-weight:600; }
+              border-radius:20px; display:inline-flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; font-size:15px; font-weight:600; white-space:nowrap; }
   .icon-btn:hover { background:rgba(255,255,255,.2); }
   .icon-btn svg { width:20px; height:20px; }
 
@@ -176,6 +176,17 @@
   .hint { font-size:13px; color:var(--muted); margin:0; }
   .preview { background:var(--bg); border-radius:12px; padding:12px; font-size:14px; white-space:pre-wrap; max-height:220px; overflow:auto;
              font-family:inherit; margin:0; }
+  /* Listas salvas */
+  .saved-list { display:grid; gap:8px; max-height:50vh; overflow:auto; }
+  .sv { background:var(--bg); border-radius:14px; padding:12px; display:flex; align-items:center; gap:10px; }
+  .sv .t { flex:1; min-width:0; }
+  .sv .t b { display:block; font-size:16px; word-break:break-word; }
+  .sv .t small { color:var(--muted); font-size:13px; }
+  .sv .use { height:40px; padding:0 14px; border-radius:20px; border:none; background:var(--forest); color:#fff; font-weight:700; cursor:pointer; }
+  .sv .del { height:40px; width:40px; border-radius:20px; border:none; background:#fff; color:#C0331A; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .sv .del svg { width:20px; height:20px; }
+  .backup { border-top:1px solid var(--line); padding-top:12px; display:grid; gap:8px; }
+  .backup .btn { width:100%; }
   .toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:12px 18px;
            border-radius:12px; font-size:15px; z-index:20; box-shadow:0 6px 18px rgba(0,0,0,.25); max-width:calc(100vw - 32px); text-align:center; }
 
@@ -220,6 +231,10 @@
       <img src="icon-192.png" alt="" width="34" height="34">
       <b>Listinha</b>
       <button class="icon-btn" id="helpBtn" type="button" hidden>Como instalar</button>
+      <button class="icon-btn" type="button" data-act="savedOpen" aria-label="Listas salvas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        Salvas
+      </button>
     </div>
     <nav class="tabs" id="tabs" aria-label="Suas listas"></nav>
   </div>
@@ -343,11 +358,41 @@
     <div class="menu-list">
       <button type="button" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar pelo WhatsApp</button>
       <button type="button" data-act="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar a lista</button>
+      <button type="button" data-act="saveList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Salvar esta lista</button>
+      <button type="button" data-act="savedOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg>Ver listas salvas</button>
       <button type="button" data-act="rename"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Mudar o nome</button>
       <button type="button" data-act="uncheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Desmarcar tudo (usar de novo)</button>
       <button type="button" data-act="clearDone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tirar os itens comprados</button>
       <button type="button" data-act="newList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Criar outra lista</button>
       <button type="button" class="danger" data-act="deleteList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Apagar esta lista</button>
+    </div>
+    <div class="actions"><button class="btn" type="button" data-close>Fechar</button></div>
+  </div>
+</dialog>
+
+<!-- Salvar lista -->
+<dialog id="dlgSave">
+  <form class="dlg" method="dialog" id="saveForm">
+    <h3>Salvar esta lista</h3>
+    <p class="hint">Ela fica guardada para você usar de novo quando quiser. Os itens voltam desmarcados.</p>
+    <label>Nome para guardar<input class="field" id="svName" type="text" maxlength="40" placeholder="Ex.: Compra do mês"></label>
+    <div class="actions">
+      <button class="btn" type="button" data-close>Cancelar</button>
+      <button class="btn primary" type="submit" value="save">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Listas salvas -->
+<dialog id="dlgSaved">
+  <div class="dlg">
+    <h3>Listas salvas</h3>
+    <div class="saved-list" id="savedList"></div>
+    <div class="backup">
+      <p class="hint">Cópia de segurança: guarda todas as listas num arquivo. Serve para trocar de aparelho ou não perder nada.</p>
+      <button class="btn" type="button" data-act="backupSave">Guardar cópia no aparelho</button>
+      <button class="btn" type="button" data-act="backupLoad">Recuperar de uma cópia</button>
+      <input type="file" id="backupFile" accept=".json,application/json" hidden>
     </div>
     <div class="actions"><button class="btn" type="button" data-close>Fechar</button></div>
   </div>
@@ -404,6 +449,7 @@
       state = { v: 2, current: first.id, lists: [first] };
       save();
     }
+    if (!Array.isArray(state.saved)) state.saved = [];
     if (!state.lists.some(l => l.id === state.current)) state.current = state.lists[0].id;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
@@ -592,6 +638,88 @@
     }
   }
 
+  // ---------- Listas salvas ----------
+  const copyItems = items => items.map(i => ({ id: uid(), text: i.text, qty: i.qty, price: i.price, done: false }));
+  const totalOf = items => items.reduce((a, it) => a + (sub(it) || 0), 0);
+  const dateStr = t => new Date(t).toLocaleDateString("pt-BR");
+
+  function openSave() {
+    if (!cur().items.length) { toast("A lista está vazia. Adicione um item primeiro."); return; }
+    $("svName").value = cur().name;
+    $("dlgSave").showModal(); $("svName").focus();
+  }
+  $("saveForm").addEventListener("submit", e => {
+    if (!e.submitter || e.submitter.value !== "save") return;
+    const name = $("svName").value.trim() || cur().name;
+    const old = state.saved.find(s => s.name.toLowerCase() === name.toLowerCase());
+    const snap = { id: uid(), name, date: Date.now(), items: copyItems(cur().items) };
+    if (old) Object.assign(old, { date: snap.date, items: snap.items });
+    else state.saved.unshift(snap);
+    save(); toast(old ? `"${name}" foi atualizada.` : `Lista "${name}" salva!`);
+  });
+
+  function renderSaved() {
+    const box = $("savedList");
+    if (!state.saved.length) {
+      box.innerHTML = `<div class="empty" style="padding:20px"><div class="big">🔖</div><b>Nenhuma lista salva</b>Abra uma lista, toque nos três pontinhos e escolha “Salvar esta lista”.</div>`;
+      return;
+    }
+    box.innerHTML = state.saved.map(s => {
+      const t = totalOf(s.items), n = s.items.length;
+      return `<div class="sv" data-sid="${s.id}">
+        <div class="t"><b>${esc(s.name)}</b><small>${n} ${n === 1 ? "item" : "itens"}${t > 0 ? " · " + fmt(t) : ""} · salva em ${dateStr(s.date)}</small></div>
+        <button type="button" class="use" data-act="savedUse">Usar</button>
+        <button type="button" class="del" data-act="savedDel" aria-label="Apagar ${esc(s.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
+      </div>`;
+    }).join("");
+  }
+  function openSaved() { renderSaved(); $("dlgSaved").showModal(); }
+
+  function useSaved(id) {
+    const s = state.saved.find(x => x.id === id); if (!s) return;
+    let name = s.name, k = 2;
+    while (state.lists.some(l => l.name === name)) name = `${s.name} (${k++})`;
+    const l = { id: uid(), name, items: copyItems(s.items) };
+    state.lists.push(l); state.current = l.id;
+    save(); $("dlgSaved").close(); render(); window.scrollTo({ top: 0 });
+    toast(`Lista "${name}" aberta. Boas compras!`);
+  }
+  async function delSaved(id) {
+    const s = state.saved.find(x => x.id === id); if (!s) return;
+    $("dlgSaved").close();
+    if (await confirmBox(`Apagar "${s.name}" das salvas?`, "Suas listas abertas não mudam.", "Apagar")) {
+      state.saved = state.saved.filter(x => x.id !== id); save(); toast("Lista salva apagada");
+    }
+    openSaved();
+  }
+
+  // Cópia de segurança em arquivo
+  function backupSave() {
+    const data = JSON.stringify({ app: "Listinha", v: 2, date: Date.now(), lists: state.lists, saved: state.saved }, null, 1);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    a.download = `Listinha copia ${new Date().toLocaleDateString("pt-BR").replace(/\//g, "-")}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("Cópia guardada na pasta de downloads.");
+  }
+  const cleanItems = arr => (Array.isArray(arr) ? arr : []).filter(i => i && i.text).map(i => ({
+    id: uid(), text: String(i.text).slice(0, 120), qty: qtyOf(i.qty), price: parseNum(i.price), done: !!i.done }));
+  $("backupFile").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    let d; try { d = JSON.parse(await f.text()); } catch (err) { d = null; }
+    if (!d || d.app !== "Listinha" || !Array.isArray(d.lists)) { toast("Esse arquivo não é uma cópia da Listinha."); return; }
+    const lists = d.lists.filter(l => l && l.name).map(l => ({ id: uid(), name: String(l.name).slice(0, 40), items: cleanItems(l.items) }));
+    const saved = (Array.isArray(d.saved) ? d.saved : []).filter(s => s && s.name).map(s => ({ id: uid(), name: String(s.name).slice(0, 40), date: Number(s.date) || Date.now(), items: cleanItems(s.items) }));
+    $("dlgSaved").close();
+    if (!lists.length && !saved.length) { toast("A cópia está vazia."); return; }
+    if (!await confirmBox("Recuperar a cópia?", `Vão entrar ${lists.length} ${lists.length === 1 ? "lista" : "listas"} e ${saved.length} ${saved.length === 1 ? "lista salva" : "listas salvas"}. O que você já tem continua aqui.`, "Recuperar")) return;
+    state.lists.push(...lists);
+    saved.forEach(s => { if (!state.saved.some(x => x.name === s.name && x.date === s.date)) state.saved.push(s); });
+    if (lists.length) state.current = lists[0].id;
+    save(); render(); toast("Cópia recuperada!");
+  });
+
   // ---------- Cliques ----------
   document.addEventListener("click", async e => {
     const listBtn = e.target.closest("[data-list]");
@@ -610,6 +738,12 @@
       case "rename": openListDlg("rename"); break;
       case "share": share(); break;
       case "copy": copy(); break;
+      case "saveList": openSave(); break;
+      case "savedOpen": openSaved(); break;
+      case "savedUse": useSaved(a.closest("[data-sid]").dataset.sid); break;
+      case "savedDel": delSaved(a.closest("[data-sid]").dataset.sid); break;
+      case "backupSave": backupSave(); break;
+      case "backupLoad": $("backupFile").click(); break;
       case "uncheck": l.items.forEach(i => i.done = false); save(); render(); toast("Todos os itens desmarcados"); break;
       case "clearDone": {
         const n = l.items.filter(i => i.done).length;
